@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes
+        run: |
+          chmod +x bin/ara805
+          ./bin/ara805 --version
+          node --test tests/*.test.ts
+      - name: Demonstração determinística
+        run: ./bin/ara805 demo
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara805 grafico /tmp/ara805-grafico.svg
+          diff assets/grafico.svg /tmp/ara805-grafico.svg
+      - name: Exportações e animação
+        run: |
+          ./bin/ara805 exportar svg /tmp/ara805-navezinha.svg
+          ./bin/ara805 exportar ppm > /dev/null
+          ./bin/ara805 exportar css > /dev/null
+          ./bin/ara805 animar /tmp/ara805-folha.svg
