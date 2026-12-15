@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+folha-de-sprites.svg
+navezinha.svg
+navezinha.ppm
+navezinha.css
