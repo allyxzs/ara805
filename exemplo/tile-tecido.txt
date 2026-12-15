@@ -1,0 +1,11 @@
+# Tile "tecido" 8x8 da demo — bordas contínuas (seamless):
+# a coluna da esquerda combina com a da direita e o topo com a base,
+# então ele repete sem costura. X #B33831 · c #F2E8CF
+XccXXccX
+cXccccXc
+ccXccXcc
+cccXXccc
+cccXXccc
+ccXccXcc
+cXccccXc
+XccXXccX
